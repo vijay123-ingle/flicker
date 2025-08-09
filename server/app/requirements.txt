@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+motor
+python-multipart
+pydantic
+passlib[bcrypt]
+pyjwt
+pyotp
+python-dotenv
+aiofiles
+python-magic

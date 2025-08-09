@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./server
+    environment:
+      - MONGO_URI=mongodb://mongo:27017
+      - JWT_SECRET=change_this_in_prod
+      - UPLOAD_DIR=/data/uploads
+      - FRONTEND_URL=http://localhost:3000
+    ports:
+      - '8000:8000'
+    volumes:
+      - ./server/app/uploads:/data/uploads
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
